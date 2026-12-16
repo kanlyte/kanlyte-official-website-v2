@@ -1,3 +1,4 @@
+import { getServiceMenu } from "@/lib/service-menu";
 import { Footer } from "@/components/home/footer";
 import { Navbar } from "@/components/home/navigation";
 import type React from "react";
@@ -8,7 +9,7 @@ import type React from "react";
 // caching layer that keeps DB load down instead.
 export const dynamic = "force-dynamic";
 
-export default function HomeLayout({
+export default async function HomeLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -16,7 +17,7 @@ export default function HomeLayout({
   return (
     <div>
       <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-brand-primary selection:text-white">
-        <Navbar />
+        <Navbar services={await getServiceMenu()} />
 
         {children}
         <Footer />

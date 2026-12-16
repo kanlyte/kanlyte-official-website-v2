@@ -1,9 +1,7 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { usePageCapabilities } from "@/content-manager/hooks/usePageCapabilities";
+import { pageCapabilityService } from "@/content-manager/services/page-capability.service";
 import { DynamicIcon } from "@/components/admin/shared/icon-picker";
 
 interface Capability {
@@ -21,26 +19,27 @@ interface ServiceCapabilitiesProps {
   ctaHref: string;
 }
 
-export function ServiceCapabilities({ slug, title, subtitle, capabilities, tagline, ctaLabel, ctaHref }: ServiceCapabilitiesProps) {
-  const { data: dbCaps } = usePageCapabilities(slug);
+export async function ServiceCapabilities({ slug, title, subtitle, capabilities, tagline, ctaLabel, ctaHref }: ServiceCapabilitiesProps) {
+  const dbCaps = await pageCapabilityService.getBySlug(slug);
 
   const items = dbCaps?.length
     ? dbCaps.map((c: { id: string; name: string; icon: string }) => ({ id: c.id, name: c.name, icon: c.icon, fromDB: true as const }))
     : capabilities.map((c, i) => ({ id: String(i), name: c.name, icon: "", fromDB: false as const, iconComponent: c.icon }));
 
   type Item = typeof items[number];
+  if (!items.length) return null;
 
   return (
-    <section className="bg-[#F8F9FA] py-20 px-4">
+    <section id="capabilities" className="bg-[#F8F9FA] py-20 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-[#212529] mb-4">{title}</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">{subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-y-12 gap-x-8 mb-20">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-12 gap-x-8 mb-20">
           {items.map((c: Item) => (
-            <div key={c.id} className="flex flex-col items-center group cursor-pointer">
+            <div key={c.id} className="flex flex-col items-center group">
               <div className="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 transition-transform group-hover:scale-110 duration-200 group-hover:bg-[#6EBE45]">
                 {c.fromDB ? (
                   <DynamicIcon name={c.icon} className="w-9 h-9 text-[#6EBE45] group-hover:text-white transition-colors" />

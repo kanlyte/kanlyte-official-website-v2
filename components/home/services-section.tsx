@@ -18,7 +18,7 @@ export function FeaturesGrid({ services: data = [] }: { services?: ServiceSummar
   const mainServices = services.filter((service) => service.kind === "main");
 
   return (
-    <section className="bg-[#F9FAFB] py-20">
+    <section id="services" className="scroll-mt-20 bg-[#F9FAFB] py-20">
       <div className="mx-8 md:mx-14 lg:mx-20 xl:mx-28 2xl:mx-auto 2xl:max-w-6xl">
         <div className="mb-12 text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#6EBE45]">What we do</p>
@@ -46,7 +46,7 @@ export function FeaturesGrid({ services: data = [] }: { services?: ServiceSummar
 
                   {!!service.children?.length && (
                     <div className="mb-7 flex flex-wrap gap-2">
-                      {service.children.slice(0, 4).map((child) => (
+                      {service.children.map((child) => (
                         <Link
                           key={child.id}
                           href={`/services/${child.slug}`}

@@ -17,6 +17,9 @@ import { Trash2, Plus } from "lucide-react";
 import { useResourceCategories } from "@/content-manager/hooks/useResourceCategories";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+import { withUSD } from "@/lib/pricing";
+import { useExchangeRate } from "@/content-manager/hooks/useExchangeRate";
+
 const RESOURCE = "pricing-plans";
 
 export function PricingPlanModal() {
@@ -45,6 +48,12 @@ export function PricingPlanModal() {
   const isPopular = watch("isPopular");
   const isActive = watch("isActive");
   const category = watch("category");
+  const baseLabel = category === "cloud-vps" ? "Monthly" : category === "go-digital" ? "One-time" : "Yearly";
+  const singlePeriod = baseLabel !== "Yearly" || category === "domain-names";
+  const { data: rate } = useExchangeRate();
+  const priceUGX = watch("priceUGX");
+  const priceUGXMonthly = watch("priceUGXMonthly");
+  const preview = rate ? withUSD({ priceUGX, priceUGXMonthly }, rate.ugxPerUsd) : null;
   const { data: pricingCategories = [] } = useResourceCategories("pricing-plan");
 
   useEffect(() => {
@@ -97,9 +106,9 @@ export function PricingPlanModal() {
   function onSubmit(data: CreatePricingPlanInput) {
     const payload = {
       ...data,
-      priceUSD: data.priceUSD || null,
-      priceUGXMonthly: data.priceUGXMonthly || null,
-      priceUSDMonthly: data.priceUSDMonthly || null,
+      priceUSD: preview?.priceUSD ?? (data.priceUSD || null),
+      priceUGXMonthly: singlePeriod ? null : data.priceUGXMonthly || null,
+      priceUSDMonthly: singlePeriod ? null : preview?.priceUSDMonthly ?? (data.priceUSDMonthly || null),
       period: data.period || null,
       tagline: data.tagline || null,
       features: features.filter(Boolean).map((text, i) => ({ text, order: i })),
@@ -169,27 +178,27 @@ export function PricingPlanModal() {
             {/* Prices */}
             <div className="grid grid-cols-2 gap-x-4 gap-y-3">
               <div className="space-y-1">
-                <Label className="text-xs">Price UGX (Yearly)</Label>
+                <Label className="text-xs">Price UGX ({baseLabel})</Label>
                 <Input placeholder="e.g. 800,000 UGX" className="h-8 text-sm" {...register("priceUGX")} />
                 {errors.priceUGX && <p className="text-destructive text-xs">{errors.priceUGX.message}</p>}
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">Price USD (Yearly)</Label>
-                <Input placeholder="e.g. $225" className="h-8 text-sm" {...register("priceUSD")} />
+                <Label className="text-xs">Price USD ({baseLabel})</Label>
+                <Input className="h-8 text-sm" {...(preview?.priceUSD ? { readOnly: true, value: preview.priceUSD } : register("priceUSD"))} />
               </div>
             </div>
 
             {/* Monthly Prices */}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+            {!singlePeriod && (<div className="grid grid-cols-2 gap-x-4 gap-y-3">
               <div className="space-y-1">
                 <Label className="text-xs">Price UGX (Monthly)</Label>
                 <Input placeholder="e.g. 80,000 UGX" className="h-8 text-sm" {...register("priceUGXMonthly")} />
               </div>
               <div className="space-y-1">
                 <Label className="text-xs">Price USD (Monthly)</Label>
-                <Input placeholder="e.g. $23" className="h-8 text-sm" {...register("priceUSDMonthly")} />
+                <Input className="h-8 text-sm" {...(preview?.priceUSDMonthly ? { readOnly: true, value: preview.priceUSDMonthly } : register("priceUSDMonthly"))} />
               </div>
-            </div>
+            </div>)}
 
             {/* Period + Button Text */}
             <div className="grid grid-cols-2 gap-x-4 gap-y-3">
@@ -206,7 +215,7 @@ export function PricingPlanModal() {
 
             {/* Tagline */}
             <div className="space-y-1">
-              <Label className="text-xs">Tagline (optional)</Label>
+              <Label className="text-xs">{category === "go-digital" ? "Renewal (e.g. Renewal: 300,000 UGX)" : "Tagline (optional)"}</Label>
               <Input placeholder="e.g. Most Popular" className="h-8 text-sm" {...register("tagline")} />
             </div>
 

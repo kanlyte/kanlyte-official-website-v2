@@ -1,3 +1,4 @@
+import { featuredProducts } from "@/lib/company";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -6,13 +7,16 @@ import { DynamicIcon } from "@/components/admin/shared/icon-picker";
 type Product = { id: string; title: string; slug: string; description: string; image?: string | null; icon: string };
 
 const FALLBACK_PRODUCTS: Product[] = [
-  { id: "1", title: "Odoo ERP", slug: "odoo", description: "All-in-one business management platform for accounting, inventory, CRM and more.", image: "/images/odoo.png", icon: "Cpu" },
+  { id: "1", title: "Odoo", slug: "odoo", description: "All-in-one business management platform for accounting, inventory, CRM and more.", image: "/images/odoo.png", icon: "Cpu" },
   { id: "2", title: "School Sync", slug: "school-sync", description: "Complete school management system for students, fees, academics and parents.", image: "/images/image3.jpg", icon: "School" },
-  { id: "3", title: "Lyte App", slug: "lyte", description: "Find and book verified hostels and rental houses across Uganda.", image: "/images/lyteapp1.jpeg", icon: "Building2" },
+  { id: "3", title: "Lyte", slug: "lyte", description: "Find and book verified hostels and rental houses across Uganda.", image: "/images/lyteapp1.jpeg", icon: "Building2" },
 ];
 
 export function ProductsSection({ products: dbProducts }: { products?: Product[] }) {
-  const products = dbProducts?.length ? dbProducts : FALLBACK_PRODUCTS;
+  const products = featuredProducts.flatMap(({ slug }) =>
+    (dbProducts ?? FALLBACK_PRODUCTS).filter(product => product.slug === slug)
+  );
+  if (!products.length) return null;
 
   return (
     <section className="py-24 bg-gray-50 overflow-hidden">
@@ -20,15 +24,11 @@ export function ProductsSection({ products: dbProducts }: { products?: Product[]
 
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full bg-green-50 border border-green-100 px-4 py-1.5 mb-4">
-            {/* <span className="w-2 h-2 rounded-full bg-[#6EBE45] animate-pulse" /> */}
-            {/* <span className="text-sm font-semibold text-[#6EBE45]">Our Products</span> */}
-          </div>
           <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight">
-            Our <span className="text-[#6EBE45]">Products</span>
+            Featured <span className="text-[#6EBE45]">Products</span>
           </h2>
           <p className="text-gray-500 mt-3 max-w-xl mx-auto text-sm">
-            Ready-to-use platforms built by Kanlyte to power your business, school, or property.
+            Explore tools for managing schools, rental properties and business operations.
           </p>
         </div>
 

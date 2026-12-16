@@ -16,9 +16,10 @@ interface FallbackPlan {
   description: string;
   priceUGX: string;
   priceUSD?: string;
-  priceUGXMonthly?: string;
-  priceUSDMonthly?: string;
+  priceUGXMonthly?: string | null;
+  priceUSDMonthly?: string | null;
   tagline?: string | null;
+  taglineUSD?: string | null;
   period?: string | null;
   isPopular?: boolean;
   buttonText: string;
@@ -60,8 +61,8 @@ export function PricingCards({
     ? dbPlans.map((p: {
         tier: string; title: string; description: string;
         priceUGX: string; priceUSD?: string;
-        priceUGXMonthly?: string; priceUSDMonthly?: string;
-        tagline?: string | null; period?: string | null;
+        priceUGXMonthly?: string | null; priceUSDMonthly?: string | null;
+        tagline?: string | null; taglineUSD?: string | null; period?: string | null;
         isPopular: boolean; buttonText: string;
         features: { text: string; order: number }[];
       }) => ({
@@ -73,6 +74,7 @@ export function PricingCards({
         priceUGXMonthly: p.priceUGXMonthly,
         priceUSDMonthly: p.priceUSDMonthly,
         tagline: p.tagline,
+        taglineUSD: p.taglineUSD,
         period: p.period,
         isPopular: p.isPopular,
         buttonText: p.buttonText,
@@ -87,9 +89,8 @@ export function PricingCards({
 
   // Must be before any conditional returns
   useEffect(() => {
-    if (plans.length) onCapabilities?.({ hasMonthly, hasUSD });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasMonthly, hasUSD, plans.length]);
+    onCapabilities?.({ hasMonthly, hasUSD });
+  }, [hasMonthly, hasUSD, onCapabilities]);
 
   if (isLoading) return null;
   if (dbData?.exists && !pricingEnabled) return null;
@@ -130,7 +131,7 @@ export function PricingCards({
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 max-w-7xl mx-auto">
+      <div className={`grid grid-cols-1 gap-6 mb-12 mx-auto ${plans.length === 2 ? "md:grid-cols-2 max-w-3xl" : plans.length === 4 ? "md:grid-cols-2 xl:grid-cols-4 max-w-7xl" : "md:grid-cols-3 max-w-7xl"}`}>
         {plans.map((plan) => (
           <Card
             key={plan.tier}
@@ -150,11 +151,13 @@ export function PricingCards({
                 <Star className="w-4 h-4 text-slate-400 fill-slate-400" />
               </div>
               <div className="mt-4">
-                <span className="text-4xl font-bold text-slate-900">{getPrice(plan)}</span>
-                {plan.period && <span className="ml-1 text-sm text-slate-500">{plan.period}</span>}
+                <span className="text-3xl font-bold text-slate-900">{getPrice(plan)}</span>
+                {plan.period && <span className="ml-1 text-sm text-slate-500">{effectiveBilling === "monthly" && plan.priceUGXMonthly
+                    ? plan.period.replace(/year/i, "month")
+                    : plan.period}</span>}
               </div>
               {plan.tagline && (
-                <p className="text-xs font-bold mt-1" style={{ color: primaryColor }}>{plan.tagline}</p>
+                <p className="text-xs font-bold mt-1" style={{ color: primaryColor }}>{effectiveCurrency === "USD" ? plan.taglineUSD ?? plan.tagline : plan.tagline}</p>
               )}
               <CardDescription className="mt-2 text-slate-500">{plan.description}</CardDescription>
             </CardHeader>

@@ -18,6 +18,8 @@
     "seed:content": "npx tsx prisma/seeds/seed-page-content.ts",
     "seed:capabilities": "npx tsx prisma/seeds/seed-page-capabilities.ts",
     "seed:pricing": "npx tsx prisma/seeds/seed-pricing-plans.ts",
+    "seed:company": "npx tsx prisma/seeds/sync-company.ts",
+    "seed:catalog": "npx tsx prisma/seeds/sync-catalog.ts",
     "seed:monthly": "npx tsx prisma/seeds/seed-monthly-prices.ts",
     "seed:all": "npm run seed:content && npm run seed:capabilities && npm run seed:pricing && npm run seed:monthly",
     "seed:admin": "npx tsx prisma/seeds/seed-admin.ts",

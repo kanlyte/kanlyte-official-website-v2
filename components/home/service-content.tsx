@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { Monitor, Headphones, Tags, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export function ServiceContent() {
@@ -13,11 +12,11 @@ export function ServiceContent() {
         <div className="relative h-[300px] w-full overflow-hidden rounded-2xl bg-[#6EBE45]">
           <div className="absolute inset-0 flex items-center p-8 md:p-12">
             <div className="z-10 w-full max-w-md space-y-4">
-              <h1 className="text-4xl font-black tracking-tighter text-white md:text-6xl">
-                CLASSIC <br /> WEBSITES
-              </h1>
+              <h2 className="text-3xl font-black tracking-tighter text-white md:text-5xl">
+                WEBSITES
+              </h2>
               <p className="text-2xl font-bold text-yellow-400">
-                @ CHEAP PRICE
+                & E-COMMERCE
               </p>
               <div className="inline-block rounded-md bg-white px-4 py-1 text-xs font-bold uppercase text-zinc-900">
                 Website Design @Kanlyte UG
@@ -133,51 +132,9 @@ export function ServiceContent() {
         </div>
       </div>
 
-      {/* Quote Form Section */}
-      <div className="space-y-8 rounded-2xl bg-zinc-50 p-8">
-        <h2 className="text-2xl font-bold text-zinc-900">Contact Us Now</h2>
-        <form className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-              Your Name
-            </label>
-            <Input className="bg-white" placeholder="Enter your name" />
-          </div>
-          <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-              Your Email
-            </label>
-            <Input
-              className="bg-white"
-              type="email"
-              placeholder="Enter your email"
-            />
-          </div>
-          <div className="space-y-2 md:col-span-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-              Subject
-            </label>
-            <Input
-              className="bg-white"
-              placeholder="What can we help you with?"
-            />
-          </div>
-          <div className="space-y-2 md:col-span-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-              Message
-            </label>
-            <Textarea
-              className="min-h-[120px] bg-white"
-              placeholder="Tell us more about your project"
-            />
-          </div>
-          <div className="md:col-span-2">
-            <Button className="w-full bg-[#6EBE45] hover:bg-orange-700">
-              Send Message
-            </Button>
-          </div>
-        </form>
-      </div>
+      <Button asChild className="bg-[#6EBE45] text-white">
+        <Link href="/contact-us?service=website-development">Request a Website Quote</Link>
+      </Button>
     </div>
   );
 }

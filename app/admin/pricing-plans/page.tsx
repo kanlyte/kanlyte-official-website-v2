@@ -6,6 +6,7 @@ import { ResourceHeader } from "@/components/admin/resources/resource-header";
 import { ResourceTable, ActiveBadge, OrderBadge, type ResourceColumn } from "@/components/admin/resources/resource-table";
 import { DeleteModal } from "@/components/admin/resources/delete-modal";
 import { PricingPlanModal } from "@/components/admin/pricing-plans/pricing-plan-modal";
+import { ExchangeRateForm } from "@/components/admin/pricing-plans/exchange-rate-form";
 import { usePricingPlans, useDeletePricingPlan, useTogglePricingEnabled } from "@/content-manager/hooks/usePricingPlans";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useResourceCategories } from "@/content-manager/hooks/useResourceCategories";
@@ -45,6 +46,7 @@ export default function PricingPlansPage() {
     <div className="flex flex-col gap-6">
       <ResourceHeader title="Pricing Plans" description="Manage pricing plans. Categories link to products, services, or standalone packages (e.g. Go-Digital, cPanel)." resource={RESOURCE} />
 
+      <ExchangeRateForm />
       <CategoryManager kind="pricing-plan" />
 
       <div className="flex items-center gap-3">

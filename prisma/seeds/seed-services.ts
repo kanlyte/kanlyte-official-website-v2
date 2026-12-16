@@ -2,6 +2,8 @@ import "dotenv/config";
 import { fileURLToPath } from "node:url";
 import { prisma } from "../../lib/prisma";
 
+import { syncServices } from "./sync-company";
+
 const categories = [
   { name: "Software Development", slug: "software-development" },
   { name: "Web & Cloud Services", slug: "web-cloud" },
@@ -249,6 +251,7 @@ export async function seedServices() {
       },
     });
   }
+  await prisma.$transaction(syncServices, { timeout: 30000 });
 }
 
 const isDirectRun = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

@@ -6,6 +6,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PricingCards } from "@/components/pricing/pricing-cards";
 import { useResourceCategories, type ResourceCategory } from "@/content-manager/hooks/useResourceCategories";
 
+import { isCloudOffering } from "@/lib/pricing";
+
 const TABS = [
   { key: "product", label: "Products", icon: Package },
   { key: "service", label: "Services", icon: BriefcaseBusiness },
@@ -15,7 +17,7 @@ type PricingView = (typeof TABS)[number]["key"];
 
 function belongsToView(category: ResourceCategory, view: PricingView) {
   if (view === "product") return category.ownerType === "product";
-  return category.ownerType === "service";
+  return category.ownerType === "service" || isCloudOffering(category.slug);
 }
 
 function hasVisiblePricing(category: ResourceCategory) {
@@ -116,7 +118,7 @@ export function PricingSection() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="monthly">Monthly</SelectItem>
-              <SelectItem value="yearly">Yearly (Save 20%)</SelectItem>
+              <SelectItem value="yearly">Yearly</SelectItem>
             </SelectContent>
           </Select>
           )}
@@ -136,6 +138,7 @@ export function PricingSection() {
 
         {category && (
           <PricingCards
+            key={category}
             category={category}
             billing={billing}
             currency={currency}

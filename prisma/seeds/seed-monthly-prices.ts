@@ -4,11 +4,6 @@ import { prisma } from "../../lib/prisma";
 
 // Monthly prices to add to existing plans
 const monthlyPrices: Record<string, Record<string, { priceUGXMonthly: string; priceUSDMonthly: string }>> = {
-  odoo: {
-    community:  { priceUGXMonthly: "100,000 UGX", priceUSDMonthly: "$27" },
-    standard:   { priceUGXMonthly: "130,000 UGX", priceUSDMonthly: "$35" },
-    custom:     { priceUGXMonthly: "185,000 UGX", priceUSDMonthly: "$50" },
-  },
   "school-sync": {
     starter:    { priceUGXMonthly: "150,000 UGX", priceUSDMonthly: "$42" },
     standard:   { priceUGXMonthly: "300,000 UGX", priceUSDMonthly: "$83" },
@@ -54,17 +49,7 @@ const monthlyPrices: Record<string, Record<string, { priceUGXMonthly: string; pr
     sprint:          { priceUGXMonthly: "800,000 UGX",   priceUSDMonthly: "$216" },
     transformation:  { priceUGXMonthly: "Custom",         priceUSDMonthly: "Custom" },
   },
-  "go-digital": {
-    core:       { priceUGXMonthly: "100,000 UGX",  priceUSDMonthly: "$27" },
-    advanced:   { priceUGXMonthly: "150,000 UGX",  priceUSDMonthly: "$41" },
-    premium:    { priceUGXMonthly: "300,000 UGX",  priceUSDMonthly: "$81" },
-  },
-  cpanel: {
-    core:       { priceUGXMonthly: "10,000 UGX",   priceUSDMonthly: "$3" },
-    advanced:   { priceUGXMonthly: "20,000 UGX",   priceUSDMonthly: "$5" },
-    business:   { priceUGXMonthly: "50,000 UGX",   priceUSDMonthly: "$14" },
-    ultimate:   { priceUGXMonthly: "100,000 UGX",  priceUSDMonthly: "$27" },
-  },
+
 };
 
 export async function seedMonthlyPrices() {

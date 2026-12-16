@@ -1,3 +1,4 @@
+import { companyProfile } from "../../lib/company";
 // Shared seed data — imported by seed-products, seed-services, seed-page-content
 // Single source of truth for all page content, pricing categories, and entity data
 
@@ -9,9 +10,9 @@ export const SERVICE_CATEGORIES = [
 ];
 
 export const PRICING_CATEGORIES = [
-  { name: "Odoo ERP", slug: "odoo", ownerType: "product", ownerSlug: "odoo" },
+  { name: "Odoo", slug: "odoo", ownerType: "product", ownerSlug: "odoo" },
   { name: "School Sync", slug: "school-sync", ownerType: "product", ownerSlug: "school-sync" },
-  { name: "Lyte App", slug: "lyte", ownerType: "product", ownerSlug: "lyte" },
+  { name: "Lyte", slug: "lyte", ownerType: "product", ownerSlug: "lyte" },
   { name: "Web & Cloud Services", slug: "web-cloud", ownerType: "service", ownerSlug: "web-cloud" },
   { name: "ICT Training & Consultancy", slug: "ict-training", ownerType: "service", ownerSlug: "ict-training" },
   { name: "Research & Innovation", slug: "research-innovation", ownerType: "service", ownerSlug: "research-innovation" },
@@ -25,7 +26,7 @@ export const PRICING_CATEGORIES = [
 
 export const PRODUCTS = [
   {
-    title: "Odoo ERP",
+    title: "Odoo",
     slug: "odoo",
     description: "All-in-one business management platform for accounting, inventory, CRM, e-commerce and more — implemented and supported by Kanlyte Uganda.",
     image: "/images/odoo.png",
@@ -43,7 +44,7 @@ export const PRODUCTS = [
     isActive: true,
   },
   {
-    title: "Lyte App",
+    title: "Lyte",
     slug: "lyte",
     description: "Find and book verified hostels and rental houses across Uganda — search, compare, and pay securely from your phone.",
     image: "/images/lyteapp1.jpeg",
@@ -111,11 +112,9 @@ export const PAGE_CONTENTS = [
     slug: "about-home", pageType: "section",
     badge: "About Kanlyte Uganda",
     title: "Purposefully Built for", highlight: "Africa's Digital Future",
-    subtitle: "End-to-end digital transformation",
-    description: "Kanlyte Uganda Limited is a technology company delivering custom software, web and cloud solutions, ICT training, and research-driven innovation to organisations across Uganda and beyond. We turn technology into practical, lasting impact.",
+    ...companyProfile,
     primaryBtnLabel: "Discover Our Story", primaryBtnHref: "/about-us",
     secondaryBtnLabel: "Kanlyte team at work", secondaryBtnHref: "/images/about-04.jpg",
-    annotationLine1: "Serving Uganda & beyond since 2018", annotationLine2: "Trusted by schools, NGOs & enterprises",
     isActive: true,
   },
   // ── Products ───────────────────────────────────────────────────────────────

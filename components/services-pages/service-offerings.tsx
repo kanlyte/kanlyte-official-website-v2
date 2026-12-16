@@ -1,31 +1,25 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DynamicIcon } from "@/components/admin/shared/icon-picker";
-import { useServiceBySlug } from "@/content-manager/hooks/useServices";
 
 type Offering = {
   id: string;
   title: string;
-  slug: string;
+  slug: string | null;
   description: string;
   icon: string;
 };
 
-export function ServiceOfferings({ slug }: { slug: string }) {
-  const { data: service } = useServiceBySlug(slug);
-  const offerings = (service?.children ?? []) as Offering[];
-
+export function ServiceOfferings({ title, offerings }: { title: string; offerings: Offering[] }) {
   if (!offerings.length) return null;
 
   return (
-    <section className="bg-white px-4 py-20">
+    <section id="offerings" className="bg-white px-4 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 max-w-2xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#6EBE45]">Service offerings</p>
           <h2 className="mb-4 text-4xl font-bold text-slate-900">How we can help</h2>
-          <p className="text-slate-500">Choose a specialist offering within {service.title}.</p>
+          <p className="text-slate-500">Choose a specialist offering within {title}.</p>
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {offerings.map((offering) => (

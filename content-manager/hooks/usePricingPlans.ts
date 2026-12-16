@@ -14,7 +14,10 @@ async function fetchJSON(url: string, init?: RequestInit) {
 
 export function usePricingPlans(category?: string) {
   const url = category ? `${BASE}?category=${category}` : BASE;
-  return useQuery({ queryKey: [KEY, { category }], queryFn: () => fetchJSON(url) });
+  return useQuery({
+    queryKey: [KEY, { category }], queryFn: () => fetchJSON(url),
+    staleTime: 0, refetchOnWindowFocus: true, refetchInterval: 30_000,
+  });
 }
 
 export function usePricingPlan(id: string) {

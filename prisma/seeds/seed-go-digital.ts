@@ -2,6 +2,8 @@ import "dotenv/config";
 import { fileURLToPath } from "node:url";
 import { prisma } from "../../lib/prisma";
 
+import { syncCatalog } from "./sync-catalog";
+
 const PRODUCT = {
   title: "Go Digital Package",
   slug: "go-digital",
@@ -30,51 +32,6 @@ const PAGE_CONTENT = {
   annotationLine2: "digital bundle",
   isActive: true,
 };
-
-const PRICING_PLANS = [
-  {
-    tier: "core", title: "Core", order: 0,
-    description: "Get your business online with a professional website and email.",
-    priceUGX: "1,000,000 UGX", tagline: "Renewal: 300,000 UGX / yr", period: "one-time",
-    isPopular: false, buttonText: "Get Started", isActive: true,
-    features: [
-      "1 domain name (.com, .org, .ug, …)",
-      "3 professional email accounts",
-      "Basic static website",
-      "2 GB hosting space",
-      "Standard SSL Certificate",
-      "Support & maintenance",
-    ],
-  },
-  {
-    tier: "advanced", title: "Advanced", order: 1,
-    description: "A dynamic website with more emails and storage for growing businesses.",
-    priceUGX: "1,500,000 UGX", tagline: "Renewal: 500,000 UGX / yr", period: "one-time",
-    isPopular: true, buttonText: "Get Started", isActive: true,
-    features: [
-      "1 domain name (.com, .org, .ug, …)",
-      "10 professional email accounts",
-      "Dynamic website",
-      "5 GB hosting space",
-      "Standard SSL Certificate",
-      "Support & maintenance",
-    ],
-  },
-  {
-    tier: "premium", title: "Premium", order: 2,
-    description: "A fully custom dynamic website with large storage for established businesses.",
-    priceUGX: "3,000,000 UGX", tagline: "Renewal: 800,000 UGX / yr", period: "one-time",
-    isPopular: false, buttonText: "Contact Sales", isActive: true,
-    features: [
-      "1 domain name (.com, .org, .ug, …)",
-      "50 professional email accounts",
-      "Custom dynamic website",
-      "50 GB hosting space",
-      "Standard SSL Certificate",
-      "Support & maintenance",
-    ],
-  },
-];
 
 export async function seedGoDigital() {
   console.log("Seeding Go Digital Package product...");
@@ -118,28 +75,7 @@ export async function seedGoDigital() {
   });
   console.log(`  ✓  Pricing category upserted: ${PRODUCT.slug}`);
 
-  // 4. Pricing plans
-  let created = 0, skipped = 0;
-  for (const plan of PRICING_PLANS) {
-    const { features, ...planData } = plan;
-    const exists = await prisma.pricingPlan.findFirst({
-      where: { category: PRODUCT.slug, tier: planData.tier },
-    });
-    if (exists) { skipped++; console.log(`  ⏭  Plan exists: ${planData.tier}`); }
-    else {
-      await prisma.pricingPlan.create({
-        data: {
-          ...planData,
-          category: PRODUCT.slug,
-          features: { create: features.map((text, i) => ({ text, order: i })) },
-        },
-      });
-      created++;
-      console.log(`  ✓  Plan created: ${planData.tier}`);
-    }
-  }
-
-  console.log(`\nGo Digital Package done — ${created} plans created, ${skipped} skipped.`);
+  await syncCatalog([PRODUCT.slug]);
 }
 
 const isDirectRun = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

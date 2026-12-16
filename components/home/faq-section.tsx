@@ -1,5 +1,6 @@
 "use client";
 
+import { companyContact, internationalPhone } from "@/lib/company";
 import { Phone, Mail } from "lucide-react";
 import {
   Accordion,
@@ -42,8 +43,8 @@ export function FAQContactSection({
 }) {
   const faqs = dbFAQs?.length ? dbFAQs : FALLBACK_FAQS;
   const socialLinks = dbSocial?.length ? dbSocial : FALLBACK_SOCIAL;
-  const phone = contactInfo?.phone ?? "(+256) 200 929 550";
-  const email = contactInfo?.email ?? "info@kanlyte.com";
+  const phone = contactInfo?.phone ?? companyContact.phone;
+  const email = contactInfo?.email ?? companyContact.email;
   const supportMember = featuredMembers?.[0];
   const supportImage = supportMember?.image ?? "/team-images/devine.jpg";
   const supportName = supportMember?.name ?? "Support Representative";
@@ -77,7 +78,7 @@ export function FAQContactSection({
 
               <div className="space-y-4 mb-8">
                 <a
-                  href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                  href={`tel:${internationalPhone(phone)}`}
                   className="flex items-center justify-center gap-3 text-white hover:text-primary transition-colors text-lg"
                 >
                   <Phone className="w-5 h-5 fill-primary text-primary" />

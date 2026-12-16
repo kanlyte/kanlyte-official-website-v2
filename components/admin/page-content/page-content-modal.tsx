@@ -191,13 +191,13 @@ export function PageContentModal() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Subtitle{isAboutHome ? " (not used — highlights replace this)" : " (use * before the green underlined word)"}</Label>
+              <Label className="text-xs">{isAboutHome ? "Vision" : "Subtitle (use * before the green underlined word)"}</Label>
               <Input placeholder="e.g. Fast, secure, *reliable!" className="h-8 text-sm" {...register("subtitle")} />
               {errors.subtitle && <p className="text-destructive text-xs">{errors.subtitle.message}</p>}
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Description</Label>
+              <Label className="text-xs">{isAboutHome ? "Mission" : "Description"}</Label>
               <Textarea placeholder="Page description..." className="text-sm resize-none h-16" {...register("description")} />
               {errors.description && <p className="text-destructive text-xs">{errors.description.message}</p>}
             </div>
@@ -284,7 +284,7 @@ export function PageContentModal() {
             {isAboutHome && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs">Highlight Lines (checkmarks)</Label>
+                  <Label className="text-xs">Core Values</Label>
                   <Button type="button" size="sm" variant="outline" className="h-7 text-xs gap-1" onClick={addLine}>
                     <Plus className="w-3 h-3" /> Add Line
                   </Button>

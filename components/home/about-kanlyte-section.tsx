@@ -1,3 +1,4 @@
+import { companyProfile, coreValues } from "@/lib/company";
 import Link from "next/link";
 import Image from "next/image";
 import * as LucideIcons from "lucide-react";
@@ -16,11 +17,7 @@ const FALLBACK: Required<PageContent> = {
   badge: "About Kanlyte Uganda",
   title: "Purposefully Built for",
   highlight: "Africa's Digital Future",
-  description: "Kanlyte Uganda Limited is an ICT company dedicated to driving digital transformation through innovative, reliable, and affordable software solutions. We empower businesses, institutions, and communities with smart digital technologies that enhance efficiency, foster growth, and create lasting impact.",
-  annotationLine1: "Driving digital transformation",
-  annotationLine2: "Impacting communities",
-  subtitle: "Fostering research and innovation",
-  annotationLines: JSON.stringify(["Driving digital transformation", "Impacting communities", "Fostering research and innovation"]),
+  ...companyProfile,
   primaryBtnLabel: "Discover Our Story",
   primaryBtnHref: "/about-us",
   secondaryBtnHref: "/images/about-04.jpg",
@@ -30,10 +27,10 @@ const FALLBACK: Required<PageContent> = {
 const FALLBACK_YEARS = { value: "6+", label: "Years of Impact" };
 
 const FALLBACK_OFFERINGS = [
-  { id: "1", title: "Software & App Development", icon: "Code2", featured: true, isActive: true },
-  { id: "2", title: "Web & Cloud Services", icon: "Cloud", featured: true, isActive: true },
-  { id: "3", title: "ICT Training & Consultancy", icon: "GraduationCap", featured: true, isActive: true },
-  { id: "4", title: "Research & Innovation", icon: "Lightbulb", featured: true, isActive: true },
+  { id: "1", title: "Software and Systems", icon: "Code2", featured: true, isActive: true },
+  { id: "2", title: "Web and Cloud", icon: "Cloud", featured: true, isActive: true },
+  { id: "3", title: "Corporate and Enterprise", icon: "GraduationCap", featured: true, isActive: true },
+  { id: "4", title: "Research and Innovation", icon: "Lightbulb", featured: true, isActive: true },
 ];
 
 export function AboutKanlyteSection({
@@ -52,15 +49,7 @@ export function AboutKanlyteSection({
   const featuredServices = services.filter((s) => s.featured && s.isActive).slice(0, 4);
   const offerings = featuredServices.length ? featuredServices : FALLBACK_OFFERINGS;
 
-  const highlights = (() => {
-    if (content.annotationLines) {
-      try {
-        const parsed = JSON.parse(content.annotationLines);
-        if (Array.isArray(parsed) && parsed.length) return parsed as string[];
-      } catch { /* fall through */ }
-    }
-    return [content.annotationLine1, content.annotationLine2, content.subtitle].filter(Boolean) as string[];
-  })();
+  const highlights = coreValues(content.annotationLines);
 
   return (
     <section className="py-24 bg-white overflow-hidden">
@@ -114,7 +103,7 @@ export function AboutKanlyteSection({
 
             <p className="text-gray-500 leading-relaxed text-base">{content.description}</p>
 
-            {/* Highlights */}
+            <h3 className="font-semibold text-gray-900">Core Values</h3>
             <ul className="flex flex-col gap-2">
               {highlights.map((h) => (
                 <li key={h} className="flex items-center gap-2 text-sm text-gray-700">

@@ -1,9 +1,7 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { usePageContent } from "@/content-manager/hooks/usePageContent";
+import { pageContentService } from "@/content-manager/services/page-content.service";
 
 interface ServiceHeroProps {
   slug: string;
@@ -17,8 +15,8 @@ interface ServiceHeroProps {
   annotation: { line1: string; line2: string };
 }
 
-export function ServiceHero({ slug, badge, title, highlight, subtitle, description, primaryBtn, secondaryBtn, annotation }: ServiceHeroProps) {
-  const { data: db } = usePageContent(slug);
+export async function ServiceHero({ slug, badge, title, highlight, subtitle, description, primaryBtn, secondaryBtn, annotation }: ServiceHeroProps) {
+  const db = await pageContentService.getBySlug(slug);
 
   const content = {
     badge: db?.badge ?? badge,
@@ -41,15 +39,15 @@ export function ServiceHero({ slug, badge, title, highlight, subtitle, descripti
           {content.badge}
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-[#212529] tracking-tight leading-tight mb-4">
+        <h2 className="break-words text-3xl md:text-6xl font-bold text-[#212529] tracking-tight leading-tight mb-4">
           {content.title}{" "}
           <span className="relative inline-block">
             <span className="relative z-10">{content.highlight}</span>
             <span className="absolute inset-0 bg-[#FFB133] -rotate-1 rounded-sm scale-110 translate-y-2 -z-10" />
           </span>
-        </h1>
+        </h2>
 
-        <h2 className="text-4xl md:text-5xl font-bold text-[#212529] italic mb-12">
+        <p className="text-xl md:text-3xl font-semibold text-[#212529] italic mb-8">
           {content.subtitle.split("*")[0]}
           {content.subtitle.includes("*") && (
             <span className="relative inline-block not-italic">
@@ -57,7 +55,7 @@ export function ServiceHero({ slug, badge, title, highlight, subtitle, descripti
               <span className="absolute bottom-0 left-0 w-full h-2 bg-[#6EBE45] rounded-full translate-y-2" />
             </span>
           )}
-        </h2>
+        </p>
 
         <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-10">{content.description}</p>
 
@@ -74,7 +72,7 @@ export function ServiceHero({ slug, badge, title, highlight, subtitle, descripti
           </Link>
         </div>
 
-        <div className="absolute right-0 bottom-[-20px] md:right-[10%] md:bottom-[-40px] rotate-[-15deg] hidden md:block">
+        <div className="absolute right-0 bottom-[-40px] max-w-48 rotate-[-10deg] hidden lg:block">
           <div className="flex flex-col items-center">
             <svg width="60" height="60" viewBox="0 0 60 60" fill="none" className="text-[#6EBE45] mb-2">
               <path d="M10 10C30 15 50 35 55 55M55 55L45 53M55 55L53 45" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

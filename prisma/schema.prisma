@@ -538,3 +538,13 @@ model SocialLink {
   @@index([order])
   @@map("sociallink")
 }
+
+// Append-only history. The latest ID is the active pricing rate.
+model ExchangeRate {
+  id        Int      @id @default(autoincrement())
+  ugxPerUsd Decimal  @map("ugxperusd") @db.Decimal(12, 2)
+  changedBy String?  @map("changedby")
+  createdAt DateTime @default(now()) @map("createdat")
+
+  @@map("exchangerate")
+}

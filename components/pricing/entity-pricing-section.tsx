@@ -5,6 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useResourceCategories } from "@/content-manager/hooks/useResourceCategories";
 import { PricingCards } from "@/components/pricing/pricing-cards";
 
+import { isCloudOffering } from "@/lib/pricing";
+
 type PricingCategory = {
   id: string;
   name: string;
@@ -36,6 +38,8 @@ export function EntityPricingSection({
   const [billing, setBilling] = useState("yearly");
   const [currency, setCurrency] = useState("UGX");
 
+  const [capabilities, setCapabilities] = useState({ hasMonthly: false, hasUSD: false });
+
   const allCategories = rawCategories as PricingCategory[];
   const resolvedOwnerId = ownerId ?? (
     ownerType === "service"
@@ -45,10 +49,13 @@ export function EntityPricingSection({
 
   const categories = useMemo(() => allCategories.filter((category) => {
     if (!category.pricingEnabled || (category._count?.plans ?? 0) === 0) return false;
+    if (ownerSlug === "cloud-infrastructure" && category.slug === "cloud-vps") return true;
+    if (ownerSlug === "web-cloud" && isCloudOffering(category.slug)) return true;
+    if (!resolvedOwnerId) return false;
     if (ownerType === "product") return category.productId === resolvedOwnerId;
     if (category.serviceId === resolvedOwnerId) return true;
     return includeChildServices && category.service?.parent?.id === resolvedOwnerId;
-  }), [allCategories, includeChildServices, ownerType, resolvedOwnerId]);
+  }), [allCategories, includeChildServices, ownerType, ownerSlug, resolvedOwnerId]);
 
   const [category, setCategory] = useState("");
 
@@ -82,23 +89,23 @@ export function EntityPricingSection({
               </SelectContent>
             </Select>
           )}
-          <Select value={billing} onValueChange={setBilling}>
+          {capabilities.hasMonthly && <Select value={billing} onValueChange={setBilling}>
             <SelectTrigger className="w-[200px] border-slate-200 bg-slate-50"><SelectValue placeholder="Billing period" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="monthly">Monthly</SelectItem>
               <SelectItem value="yearly">Yearly</SelectItem>
             </SelectContent>
-          </Select>
-          <Select value={currency} onValueChange={setCurrency}>
+          </Select>}
+          {capabilities.hasUSD && <Select value={currency} onValueChange={setCurrency}>
             <SelectTrigger className="w-[120px] border-slate-200 bg-slate-50"><SelectValue placeholder="Currency" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="UGX">UGX</SelectItem>
               <SelectItem value="USD">USD</SelectItem>
             </SelectContent>
-          </Select>
+          </Select>}
         </div>
 
-        <PricingCards category={category} billing={billing} currency={currency} fallbackPlans={[]} />
+        <PricingCards key={category} onCapabilities={setCapabilities} category={category} billing={billing} currency={currency} fallbackPlans={[]} />
       </div>
     </section>
   );

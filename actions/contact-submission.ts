@@ -1,5 +1,6 @@
 "use server";
 
+import { companyContact, internationalPhone } from "@/lib/company";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -37,8 +38,7 @@ const clientEmailTemplate = (
   formData: ContactFormData,
   submissionId: string,
   referenceNumber: string,
-  formattedDate: string,
-  formattedTime: string
+  formattedDate: string
 ) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -275,14 +275,14 @@ const clientEmailTemplate = (
       </p>
 
       <div class="button-container">
-        <a href="tel:+256762534356" class="button">Call +256 762 534 356</a>
+        <a href="tel:${internationalPhone(companyContact.phone)}" class="button">Call ${companyContact.phone}</a>
       </div>
 
       <hr class="divider" />
 
       <div class="contact-info">
         <p><strong>Next steps:</strong> Initial review &rarr; Direct contact &rarr; Tailored proposal &rarr; Project kickoff</p>
-        <p><strong>Email:</strong> info@kanlyte.com</p>
+        <p><strong>Email:</strong> ${companyContact.email}</p>
         <p><strong>Hours:</strong> Mon&ndash;Fri, 8:00 AM &ndash; 6:00 PM EAT</p>
       </div>
     </div>
@@ -302,7 +302,7 @@ const clientEmailTemplate = (
       </p>
       <p class="footer-small">
         &copy; ${new Date().getFullYear()} Kanlyte Uganda Limited. All rights reserved.<br>
-        P.O. Box 160188 Kampala, Uganda &middot; www.kanlyte.com
+        ${companyContact.address} &middot; www.kanlyte.com
       </p>
     </div>
   </div>
@@ -675,8 +675,7 @@ async function sendEmailNotifications(
       formData,
       submissionId,
       referenceNumber,
-      formattedDate,
-      formattedTime
+      formattedDate
     ),
   };
 

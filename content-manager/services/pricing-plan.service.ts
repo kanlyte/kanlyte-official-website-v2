@@ -2,17 +2,22 @@ import type { PricingPlan } from "@prisma/client";
 import { CreatePricingPlanSchema, UpdatePricingPlanSchema } from "../dtos";
 import type { CreatePricingPlanInput, UpdatePricingPlanInput } from "../dtos";
 import { pricingPlanRepository as _pricingPlanRepository } from "../repositories";
+import { currentRate } from "../repositories/exchange-rate.repository";
+import { withUSD } from "@/lib/pricing";
 import { withCache } from "@/lib/cached";
 
 const pricingPlanRepository = withCache("pricing-plans", _pricingPlanRepository);
 
 export const pricingPlanService = {
   async getAll() {
-    return await pricingPlanRepository.findAll();
+    const { ugxPerUsd } = await currentRate();
+    return (await pricingPlanRepository.findAll()).map(plan => withUSD(plan, ugxPerUsd));
   },
 
   async getByCategory(category: string) {
-    return await pricingPlanRepository.findByCategory(category);
+    const result = await pricingPlanRepository.findByCategory(category);
+    const { ugxPerUsd } = await currentRate();
+    return { ...result, plans: result.plans.map(plan => withUSD(plan, ugxPerUsd)) };
   },
 
   async updateCategory(slug: string, pricingEnabled: boolean) {
@@ -22,7 +27,7 @@ export const pricingPlanService = {
   async getById(id: string) {
     const plan = await pricingPlanRepository.findById(id);
     if (!plan) throw new Error(`Pricing plan ${id} not found`);
-    return plan;
+    return withUSD(plan, (await currentRate()).ugxPerUsd);
   },
 
   async create(input: CreatePricingPlanInput) {

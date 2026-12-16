@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { ReactNode } from "react";
 
 interface HeroProps {
@@ -44,7 +45,7 @@ export function Hero({
     : [title];
 
   return (
-    <section className="relative h-[400px] w-full flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[400px] py-12 px-4 w-full flex items-center justify-center overflow-hidden">
       {/* Background Image with Dual Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -98,7 +99,7 @@ export function Hero({
         </>
       )}
 
-      <div className="relative z-20 text-center text-white">
+      <div className="relative z-20 min-w-0 max-w-6xl text-center text-white">
         {children || (
           <>
             <div className="mb-6">
@@ -114,7 +115,7 @@ export function Hero({
               </span>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+            <h1 className="break-words text-3xl sm:text-5xl md:text-6xl font-bold mb-4 tracking-tight">
               {titleParts.map((part, index) => (
                 <span
                   key={index}
@@ -131,7 +132,7 @@ export function Hero({
               ))}
             </h1>
 
-            <div className="flex items-center justify-center gap-3 text-lg font-medium">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-sm md:text-lg font-medium">
               {breadcrumbs.map((crumb, index) => (
                 <div key={crumb.label} className="flex items-center gap-3">
                   {index > 0 && (
@@ -142,22 +143,13 @@ export function Hero({
                       /
                     </span>
                   )}
-                  <span
-                    className={
-                      crumb.isActive
-                        ? "font-semibold"
-                        : "text-white/90 hover-opacity-80 transition-colors duration-300"
-                    }
-                    style={{
-                      color: crumb.isActive ? accentColor : "inherit",
-                      cursor: crumb.href ? "pointer" : "default",
-                    }}
-                    onClick={() =>
-                      crumb.href && (window.location.href = crumb.href)
-                    }
-                  >
-                    {crumb.label}
-                  </span>
+                  {crumb.href ? (
+                    <Link href={crumb.href} className="text-white/90 hover:underline">{crumb.label}</Link>
+                  ) : (
+                    <span aria-current={crumb.isActive ? "page" : undefined} className="font-semibold" style={{ color: accentColor }}>
+                      {crumb.label}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>

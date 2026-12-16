@@ -5,9 +5,9 @@ import { ChevronDown, ArrowRight, Menu, X, Search } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useProducts } from "@/content-manager/hooks/useProducts";
-import { useServices } from "@/content-manager/hooks/useServices";
+import type { ServiceGroup } from "@/lib/service-menu";
 
-export function Navbar() {
+export function Navbar({ services }: { services: ServiceGroup[] }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
@@ -25,18 +25,6 @@ export function Navbar() {
     title: p.title,
     href: `/products/${p.slug}`,
   }));
-
-  const { data: dbServices } = useServices(true, { enabled: hasInteracted });
-  const services: { title: string; href: string; children: { title: string; href: string }[] }[] = (dbServices ?? [])
-    .filter((service: { kind: string }) => service.kind === "main")
-    .map((service: { title: string; slug: string; children?: { title: string; slug: string }[] }) => ({
-      title: service.title,
-      href: `/services/${service.slug}`,
-      children: (service.children ?? []).map((child) => ({
-        title: child.title,
-        href: `/services/${child.slug}`,
-      })),
-    }));
 
   const resources = [
     { title: "Projects", href: "/projects" },
@@ -119,24 +107,35 @@ export function Navbar() {
 
             {/* Services Dropdown */}
             <div className="relative" ref={servicesRef}
+              onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsServicesOpen(false); }}
+              onKeyDown={event => {
+                if (event.key === "Escape") {
+                  setIsServicesOpen(false);
+                  servicesRef.current?.querySelector("button")?.focus();
+                }
+              }}
               onMouseEnter={() => { setHasInteracted(true); setIsServicesOpen(true); setIsProductsOpen(false); }}
               onMouseLeave={() => setIsServicesOpen(false)}
             >
               <button
+                type="button"
+                aria-expanded={isServicesOpen}
+                aria-controls="service-menu"
+                onClick={event => setIsServicesOpen(event.detail === 0 ? !isServicesOpen : true)}
                 className="flex items-center gap-1 text-sm font-medium text-slate-700 transition-colors hover:text-[#6EBE45] px-3 py-2 rounded-lg hover:bg-slate-50"
               >
                 Services
                 <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isServicesOpen ? "rotate-180" : ""}`} />
               </button>
               {isServicesOpen && (
-                <div className="absolute left-1/2 top-full grid w-[680px] -translate-x-1/2 grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 animate-in fade-in slide-in-from-top-2">
+                <div id="service-menu" className="absolute left-1/2 top-full grid max-h-[75vh] overflow-y-auto w-[680px] -translate-x-1/2 grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 animate-in fade-in slide-in-from-top-2">
                   {services.map((s) => (
                     <div key={s.title} className="rounded-lg border border-slate-100 p-3">
                       <Link href={s.href} className="mb-2 block text-sm font-bold text-slate-900 hover:text-[#6EBE45]" onClick={() => setIsServicesOpen(false)}>
                         {s.title}
                       </Link>
                       <div className="space-y-1">
-                        {s.children.slice(0, 4).map((child) => (
+                        {s.children.map((child) => (
                           <Link key={child.href} href={child.href} className="block rounded px-2 py-1 text-xs text-slate-500 hover:bg-slate-50 hover:text-[#6EBE45]" onClick={() => setIsServicesOpen(false)}>
                             {child.title}
                           </Link>
@@ -205,7 +204,7 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="absolute left-0 right-0 top-20 border-t border-slate-100 bg-white lg:hidden animate-in fade-in slide-in-from-top-2">
+          <div className="absolute left-0 right-0 top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-slate-100 bg-white lg:hidden animate-in fade-in slide-in-from-top-2">
             <div className="mx-8 md:mx-14 px-4 py-6">
               {/* Search Bar */}
               <div className="mb-6">
@@ -246,6 +245,7 @@ export function Navbar() {
                 {/* Services Mobile */}
                 <div className="space-y-1">
                   <button
+                    aria-expanded={isMobileServicesOpen}
                     onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
                     className="flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-base font-medium text-slate-900 hover:bg-slate-50 transition-colors"
                   >

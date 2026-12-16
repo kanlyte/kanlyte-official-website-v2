@@ -2,39 +2,9 @@ import "dotenv/config";
 import { fileURLToPath } from "node:url";
 import { prisma } from "../../lib/prisma";
 
-const pricingPlans = [
-  // ── odoo ──────────────────────────────────────────────────────────────────
-  {
-    category: "odoo", tier: "community", title: "Odoo Community", order: 0,
-    description: "Open source, self-hosted version.",
-    priceUGX: "900,000 UGX", priceUSD: "$243", period: "/ year",
-    isPopular: false, buttonText: "Get Started Now", isActive: true,
-    features: [
-      "Full Odoo Community Edition", "Self-hosted (On-premise)", "Unlimited users",
-      "All community apps included", "Community support", "Customization at agreed cost",
-    ],
-  },
-  {
-    category: "odoo", tier: "standard", title: "Standard", order: 1,
-    description: "Basic Odoo Online plan — per user.",
-    priceUGX: "1,200,000 UGX", priceUSD: "$324", period: "/ user / year",
-    isPopular: true, buttonText: "Buy Now", isActive: true,
-    features: [
-      "Access to all standard apps", "Odoo Online hosting", "Standard support",
-      "One Company per database", "No Integrations", "Basic customization",
-    ],
-  },
-  {
-    category: "odoo", tier: "custom", title: "Custom", order: 2,
-    description: "Enterprise-grade solution — per user.",
-    priceUGX: "1,700,000 UGX", priceUSD: "$459", period: "/ user / year",
-    isPopular: false, buttonText: "Contact Sales", isActive: true,
-    features: [
-      "All apps + Odoo Studio", "Odoo Online/On-premise", "Multi-company ready",
-      "External API access", "One-time implementation fee", "Priority support",
-    ],
-  },
+import { syncCatalog } from "./sync-catalog";
 
+const pricingPlans = [
   // ── school-sync ───────────────────────────────────────────────────────────
   {
     category: "school-sync", tier: "starter", title: "Starter", order: 0,
@@ -293,111 +263,6 @@ const pricingPlans = [
     ],
   },
 
-  // ── go-digital ────────────────────────────────────────────────────────────
-  {
-    category: "go-digital", tier: "core", title: "Core", order: 0,
-    description: "Get your business online with a professional website and email.",
-    priceUGX: "1,000,000 UGX", priceUSD: null, period: "one-time",
-    tagline: "Renewal: 300,000 UGX / yr",
-    isPopular: false, buttonText: "Get Started", isActive: true,
-    features: [
-      "1 domain name (.com, .org, .ug, …)",
-      "3 professional email accounts",
-      "Basic static website",
-      "2 GB hosting space",
-      "Standard SSL Certificate",
-      "Support & maintenance",
-    ],
-  },
-  {
-    category: "go-digital", tier: "advanced", title: "Advanced", order: 1,
-    description: "A dynamic website with more emails and storage for growing businesses.",
-    priceUGX: "1,500,000 UGX", priceUSD: null, period: "one-time",
-    tagline: "Renewal: 500,000 UGX / yr",
-    isPopular: true, buttonText: "Get Started", isActive: true,
-    features: [
-      "1 domain name (.com, .org, .ug, …)",
-      "10 professional email accounts",
-      "Dynamic website",
-      "5 GB hosting space",
-      "Standard SSL Certificate",
-      "Support & maintenance",
-    ],
-  },
-  {
-    category: "go-digital", tier: "premium", title: "Premium", order: 2,
-    description: "A fully custom dynamic website with large storage for established businesses.",
-    priceUGX: "3,000,000 UGX", priceUSD: null, period: "one-time",
-    tagline: "Renewal: 800,000 UGX / yr",
-    isPopular: false, buttonText: "Contact Sales", isActive: true,
-    features: [
-      "1 domain name (.com, .org, .ug, …)",
-      "50 professional email accounts",
-      "Custom dynamic website",
-      "50 GB hosting space",
-      "Standard SSL Certificate",
-      "Support & maintenance",
-    ],
-  },
-
-  // ── cpanel ────────────────────────────────────────────────────────────────
-  {
-    category: "cpanel", tier: "core", title: "Core", order: 0,
-    description: "Entry-level cPanel hosting for personal sites and small projects.",
-    priceUGX: "100,000 UGX", priceUSD: null, period: "/ year",
-    isPopular: false, buttonText: "Get Started", isActive: true,
-    features: [
-      "3 mailboxes",
-      "2 GB SSD disk space",
-      "1 domain allowed",
-      "Standard SSL Certificate",
-      "1 Gbit/s unmetered bandwidth",
-      "MySQL & PostgreSQL databases",
-    ],
-  },
-  {
-    category: "cpanel", tier: "advanced", title: "Advanced", order: 1,
-    description: "More mailboxes and storage for small businesses with multiple domains.",
-    priceUGX: "200,000 UGX", priceUSD: null, period: "/ year",
-    isPopular: true, buttonText: "Get Started", isActive: true,
-    features: [
-      "10 mailboxes",
-      "5 GB SSD disk space",
-      "Up to 2 domains",
-      "Standard SSL Certificate",
-      "1 Gbit/s unmetered bandwidth",
-      "MySQL & PostgreSQL databases",
-    ],
-  },
-  {
-    category: "cpanel", tier: "business", title: "Business", order: 2,
-    description: "Generous storage and mailboxes for growing businesses.",
-    priceUGX: "500,000 UGX", priceUSD: null, period: "/ year",
-    isPopular: false, buttonText: "Get Started", isActive: true,
-    features: [
-      "50 mailboxes",
-      "50 GB SSD disk space",
-      "Up to 5 domains",
-      "Standard SSL Certificate",
-      "1 Gbit/s unmetered bandwidth",
-      "MySQL & PostgreSQL databases",
-    ],
-  },
-  {
-    category: "cpanel", tier: "ultimate", title: "Ultimate", order: 3,
-    description: "High-capacity hosting for agencies and large organisations.",
-    priceUGX: "1,000,000 UGX", priceUSD: null, period: "/ year",
-    isPopular: false, buttonText: "Contact Sales", isActive: true,
-    features: [
-      "100 mailboxes",
-      "100 GB SSD disk space",
-      "Up to 10 domains",
-      "Standard SSL Certificate",
-      "1 Gbit/s unmetered bandwidth",
-      "MySQL & PostgreSQL databases",
-    ],
-  },
-
   // ── research-innovation ───────────────────────────────────────────────────
   {
     category: "research-innovation", tier: "feasibility", title: "Feasibility Study", order: 0,
@@ -479,6 +344,9 @@ const pricingEnabledCategories = [
   "odoo-erp-customizations",
   "go-digital",
   "cpanel",
+  "cpanel-hosting",
+  "domain-names",
+  "cloud-vps",
   "web-hosting",
   "web-cloud",
   "website-development",
@@ -486,6 +354,7 @@ const pricingEnabledCategories = [
 
 export async function seedPricingPlans() {
   console.log("Seeding pricing plans...");
+  await syncCatalog();
   await prisma.pricingPlan.updateMany({ data: { isActive: false } });
   await prisma.pricingPlan.updateMany({
     where: { category: { in: pricingEnabledCategories } },

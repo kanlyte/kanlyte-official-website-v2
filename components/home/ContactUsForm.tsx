@@ -1,5 +1,6 @@
 "use client";
 
+import { companyContact, internationalPhone, hashtag } from "@/lib/company";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,14 +24,11 @@ import {
 import { toast } from "sonner";
 import { submitContactForm } from "@/actions/contact-submission";
 import { useContactInfo } from "@/content-manager/hooks/useContactInfo";
-import { useServices } from "@/content-manager/hooks/useServices";
 import { useStats } from "@/content-manager/hooks/useStats";
 import { Hero } from "@/components/about-us/hero";
 
 const FALLBACK = {
-  phone: "(+256) 200 929 550",
-  email: "info@kanlyte.com",
-  address: "Robert Mugabe Rd, Kampala",
+  ...companyContact,
   schedule: "Mon to Sat - 08:00am to 06:00pm",
   heroImage: "/images/pricing.webp",
   heroTitle: "Get In Touch",
@@ -48,10 +46,8 @@ const FALLBACK = {
   emailResponseText: "Typically reply within 24h",
   visitTitle: "Visit Us",
   visitDescription: "Our office location",
-  companyName: "Kanlyte Uganda Limited",
   hoursTitle: "Business Hours",
   locationTitle: "Our Location",
-  locationSubtitle: "Kampala, Uganda",
   directionsUrl: "https://maps.google.com/?q=Kanlyte+Uganda+Limited",
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.751634720311!2d32.63057907496472!3d0.33126669966548355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177db932f92ab395%3A0x4a5c75e2da8dae77!2sKanlyte%20Uganda%20Limited!5e0!3m2!1sen!2sug!4v1785153567610!5m2!1sen!2sug",
   urgentTitle: "Need Immediate Assistance?",
@@ -82,26 +78,18 @@ interface ValidationError {
   path?: string[];
 }
 
-export function ContactUsPage() {
+export function ContactUsPage({ initialService, serviceOptions }: { initialService: string; serviceOptions: string[] }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectedService, setSelectedService] = useState("");
   const { data: contactInfo } = useContactInfo();
-  const { data: services = [] } = useServices(true);
   const { data: stats = [] } = useStats();
   const savedInfo = Object.fromEntries(
     Object.entries(contactInfo ?? {}).filter(([, value]) => value !== null && value !== "")
   );
   const info = { ...FALLBACK, ...savedInfo } as typeof FALLBACK;
-  const serviceOptions = [
-    ...services.map((service: { title: string }) => service.title),
-    "Other Services",
-  ];
-
   const {
     register,
     handleSubmit,
     reset,
-    setValue,
     formState: { errors, isDirty },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -111,7 +99,7 @@ export function ContactUsPage() {
       phone: "",
       company: "",
       subject: "",
-      service: "",
+      service: initialService,
       message: "",
       subscribe: false,
     },
@@ -123,10 +111,7 @@ export function ContactUsPage() {
     setIsSubmitting(true);
 
     try {
-      const result = await submitContactForm({
-        ...data,
-        service: selectedService || data.service,
-      });
+      const result = await submitContactForm(data);
 
       if (result.success) {
         toast.success("Message sent successfully!", {
@@ -137,7 +122,6 @@ export function ContactUsPage() {
 
         // Reset form
         reset();
-        setSelectedService("");
       } else {
         if (result.errors) {
           result.errors.forEach((error: ValidationError) => {
@@ -355,13 +339,8 @@ export function ContactUsPage() {
                         } bg-white focus:outline-none focus:ring-2 focus:ring-[#6EBE45]/50 focus:border-[#6EBE45] ${
                           isSubmitting ? "opacity-60 cursor-not-allowed" : ""
                         }`}
-                        value={selectedService}
-                        onChange={(e) => {
-                          setSelectedService(e.target.value);
-                          setValue("service", e.target.value, {
-                            shouldValidate: true,
-                          });
-                        }}
+                        defaultValue={initialService}
+                        {...register("service")}
                       >
                         <option value="">Select a service</option>
                         {serviceOptions.map((service) => (
@@ -501,7 +480,7 @@ export function ContactUsPage() {
                     {info.callDescription}
                   </p>
                   <a
-                    href={`tel:${info.phone}`}
+                    href={`tel:${internationalPhone(info.phone)}`}
                     className="text-xl font-bold text-gray-900 hover:text-[#6EBE45] transition-colors inline-flex items-center gap-2 group"
                   >
                     {info.phone}
@@ -544,6 +523,7 @@ export function ContactUsPage() {
                   <div className="text-gray-900">
                     <p className="font-medium">{info.companyName}</p>
                     <p className="text-sm mt-1">{info.address}</p>
+                    <p className="mt-2 text-sm font-medium">{hashtag}</p>
                     <a
                       href={info.directionsUrl}
                       target="_blank"
@@ -627,7 +607,7 @@ export function ContactUsPage() {
                     className="flex-1 h-12 bg-white text-[#6EBE45] hover:bg-gray-100 rounded-lg font-semibold"
                     asChild
                   >
-                    <a href={`tel:${info.phone}`}>
+                    <a href={`tel:${internationalPhone(info.phone)}`}>
                       <Phone className="h-4 w-4 mr-2" />
                       Call Now
                     </a>
@@ -637,7 +617,7 @@ export function ContactUsPage() {
                     asChild
                   >
                     <a
-                      href={`https://wa.me/${(info.phone ?? "").replace(/[^0-9]/g, "")}`}
+                      href={`https://wa.me/${internationalPhone(info.phone).replace(/[^0-9]/g, "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

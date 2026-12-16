@@ -23,9 +23,9 @@ export function AppDevelopmentContent() {
         <div className="relative h-[300px] w-full overflow-hidden rounded-2xl bg-gradient-to-r from-[#6EBE45] to-emerald-500">
           <div className="absolute inset-0 flex items-center p-8 md:p-12">
             <div className="z-10 w-full max-w-md space-y-4">
-              <h1 className="text-4xl font-black tracking-tighter text-white md:text-6xl">
+              <h2 className="text-3xl font-black tracking-tighter text-white md:text-5xl">
                 MOBILE APP <br /> DEVELOPMENT
-              </h1>
+              </h2>
               <p className="text-2xl font-bold text-yellow-400">
                 @ INNOVATIVE SOLUTIONS
               </p>
@@ -189,9 +189,9 @@ export function AppDevelopmentContent() {
         <p className="text-zinc-600 max-w-md mx-auto">
           Get a custom quote for your mobile application project
         </p>
-        <Link href="/pricing">
+        <Link href="/contact-us?service=app-development">
           <Button className="bg-[#6EBE45] hover:bg-green-600 text-white px-8 py-6 text-lg">
-            View App Development Pricing
+            Request an App Quote
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </Link>

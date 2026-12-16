@@ -1,3 +1,7 @@
+import { companyContact, companyProfile, featuredProducts, hashtag, internationalPhone } from "@/lib/company";
+import { contactInfoService } from "@/content-manager/services/contact-info.service";
+import { serviceService } from "@/content-manager/services/service.service";
+import { pageContentService } from "@/content-manager/services/page-content.service";
 import Link from "next/link";
 import { socialLinkService } from "@/content-manager/services/social-link.service";
 import { DynamicIcon } from "@/components/admin/shared/icon-picker";
@@ -12,21 +16,20 @@ const footerLinks = {
     { label: "Contact Us", href: "/contact-us" },
     { label: "News", href: "/news" },
   ],
-  services: [
-    { label: "Research & Innovation", href: "/services/research-innovation" },
-    { label: "Web & Cloud Services", href: "/services/web-cloud" },
-    { label: "Software Development", href: "/services/software-development" },
-    { label: "ICT Training & Consultancy", href: "/services/ict-training" },
-  ],
-  products: [
-    { label: "School Sync", href: "/products/school-sync" },
-    { label: "Lyte App", href: "/products/lyte" },
-    { label: "Odoo ERP", href: "/products/odoo" },
-  ],
+  products: featuredProducts.map(({ slug, title }) => ({ label: title, href: `/products/${slug}` })),
 };
 
 export async function Footer() {
-  const dbSocial = await socialLinkService.getActive().catch(() => []);
+  const [dbSocial, contact, services, profile] = await Promise.all([
+    socialLinkService.getActive().catch(() => []),
+    contactInfoService.get().catch(() => null),
+    serviceService.getActive().catch(() => []),
+    pageContentService.getBySlug("about-home").catch(() => null),
+  ]);
+  const info = contact ?? companyContact;
+  const serviceLinks = services.filter(item => item.kind === "main").map(item => ({
+    label: item.title, href: `/services/${item.slug}`,
+  }));
   const socialLinks: SocialLink[] = dbSocial?.length ? dbSocial : [];
   return (
     <footer className="bg-[#050816] border-t border-blue-900/20 py-16 px-4">
@@ -37,13 +40,18 @@ export async function Footer() {
             <div className="flex items-center gap-2 mb-4">
               <span className="text-2xl font-bold">
                 <span className="text-[#6EBE45]">Kanlyte</span>
-                <span className="text-white">Uganda Limited</span>
+                <span className="text-white"> Uganda Limited</span>
               </span>
             </div>
             <p className="text-gray-400 text-sm mb-6 max-w-sm">
-              Unleashing the power of software through a comprehensive digital
-              transformation.
+              {profile?.subtitle || companyProfile.subtitle}
             </p>
+            <address className="mb-5 flex max-w-sm flex-col gap-2 text-sm not-italic text-gray-300">
+              <a href={`mailto:${info.email}`}>{info.email}</a>
+              <a href={`tel:${internationalPhone(info.phone)}`}>{info.phone}</a>
+              <span>{info.address}</span>
+            </address>
+            <p className="mb-3 text-sm text-[#6EBE45]">{hashtag}</p>
             <div className="flex gap-4">
               {socialLinks.map((social: { id: string; platform: string; icon: string; url: string; color: string }) => (
                 <a
@@ -79,7 +87,7 @@ export async function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-4">Services</h3>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {serviceLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -93,7 +101,7 @@ export async function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Products</h3>
+            <h3 className="text-white font-semibold mb-4">Featured Products</h3>
             <ul className="space-y-3">
               {footerLinks.products.map((link) => (
                 <li key={link.label}>
@@ -112,7 +120,7 @@ export async function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-blue-900/20 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Kanlyte Uganda. All rights reserved.
+            © {new Date().getFullYear()} Kanlyte Uganda Limited. All rights reserved.
           </p>
           <div className="flex gap-4">
             {socialLinks.map((social: { id: string; platform: string; icon: string; url: string; color: string }) => (

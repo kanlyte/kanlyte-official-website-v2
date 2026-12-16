@@ -2,10 +2,10 @@ import "dotenv/config";
 import { fileURLToPath } from "node:url";
 import { prisma } from "../../lib/prisma";
 
-const contactInfo = {
-  phone: "(+256) 200 929 550",
-  email: "info@kanlyte.com",
-  address: "Robert Mugabe Rd, Kampala",
+import { companyContact } from "../../lib/company";
+
+export const contactInfo = {
+  ...companyContact,
   schedule: "Mon to Sat - 08:00am to 06:00pm",
   heroImage: "/images/pricing.webp",
   heroTitle: "Get In Touch",
@@ -23,10 +23,8 @@ const contactInfo = {
   emailResponseText: "Typically reply within 24h",
   visitTitle: "Visit Us",
   visitDescription: "Our office location",
-  companyName: "Kanlyte Uganda Limited",
   hoursTitle: "Business Hours",
   locationTitle: "Our Location",
-  locationSubtitle: "Kampala, Uganda",
   directionsUrl: "https://maps.google.com/?q=Kanlyte+Uganda+Limited&ll=0.33126669966548355,32.63057907496472",
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.751634720311!2d32.63057907496472!3d0.33126669966548355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177db932f92ab395%3A0x4a5c75e2da8dae77!2sKanlyte%20Uganda%20Limited!5e0!3m2!1sen!2sug!4v1785153567610!5m2!1sen!2sug",
   urgentTitle: "Need Immediate Assistance?",
