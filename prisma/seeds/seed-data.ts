@@ -33,6 +33,7 @@ export const PRODUCTS = [
     icon: "Cpu",
     order: 1,
     isActive: true,
+    featured: true,
   },
   {
     title: "School Sync",
@@ -42,6 +43,7 @@ export const PRODUCTS = [
     icon: "School",
     order: 2,
     isActive: true,
+    featured: true,
   },
   {
     title: "Lyte",
@@ -51,6 +53,7 @@ export const PRODUCTS = [
     icon: "Building2",
     order: 3,
     isActive: true,
+    featured: false,
   },
   {
     title: "cPanel Hosting",
@@ -60,6 +63,7 @@ export const PRODUCTS = [
     icon: "Server",
     order: 4,
     isActive: true,
+    featured: false,
   },
   {
     title: "Go Digital Package",
@@ -69,6 +73,7 @@ export const PRODUCTS = [
     icon: "Globe",
     order: 5,
     isActive: true,
+    featured: false,
   },
 ];
 

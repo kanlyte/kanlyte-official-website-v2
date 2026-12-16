@@ -13,6 +13,13 @@ export async function syncServices(tx: Prisma.TransactionClient) {
     where: { slug: { in: ["school-management-systems", "corporate-training", "digital-transformation"] } },
     data: { parentId: null, category: null, featured: false },
   });
+  await tx.service.updateMany({
+    where: { slug: "uncategorized" },
+    data: { isActive: false, parentId: null, category: null, featured: false },
+  });
+  await tx.pricingPlanCategory.updateMany({
+    where: { slug: "uncategorized" }, data: { pricingEnabled: false },
+  });
 
   for (const [index, group] of serviceGroups.entries()) {
     const category = group.slug;
@@ -65,7 +72,11 @@ export async function syncCompany() {
     await tx.pageContent.upsert({ where: { slug: about.slug }, create: about, update: companyProfile });
     for (const { slug, title } of featuredProducts) {
       const product = PRODUCTS.find(item => item.slug === slug)!;
-      await tx.product.upsert({ where: { slug }, create: product, update: { title, isActive: true } });
+      await tx.product.upsert({
+        where: { slug },
+        create: { ...product, featured: true },
+        update: { title, isActive: true, featured: true },
+      });
       await tx.pricingPlanCategory.updateMany({ where: { slug, ownerType: "product" }, data: { name: title } });
     }
   }, { timeout: 30000 });

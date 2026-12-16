@@ -15,6 +15,10 @@ export const productService = {
     return await productRepository.findActive();
   },
 
+  async getFeatured() {
+    return await productRepository.findFeatured();
+  },
+
   async getById(id: string) {
     const product = await productRepository.findById(id);
     if (!product) throw new Error(`Product ${id} not found`);

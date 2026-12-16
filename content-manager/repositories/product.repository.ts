@@ -10,6 +10,14 @@ export const productRepository = {
     return await prisma.product.findMany({ where: { isActive: true }, orderBy: { order: "asc" } });
   },
 
+  async findFeatured() {
+    return await prisma.product.findMany({
+      where: { isActive: true, featured: true },
+      orderBy: { order: "asc" },
+      select: { id: true, title: true, slug: true, description: true, image: true, icon: true, featured: true },
+    });
+  },
+
   async findById(id: string) {
     return await prisma.product.findUnique({ where: { id } });
   },

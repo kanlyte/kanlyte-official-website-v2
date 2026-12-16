@@ -33,10 +33,11 @@ export function ProductModal() {
 
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<CreateProductInput>({
     resolver: zodResolver(CreateProductSchema),
-    defaultValues: { title: "", slug: "", description: "", image: "", icon: "", category: null, order: 0, isActive: true },
+    defaultValues: { title: "", slug: "", description: "", image: "", icon: "", category: null, order: 0, isActive: true, featured: false },
   });
 
   const isActive = watch("isActive");
+  const featured = watch("featured");
   const icon = watch("icon");
 
   useEffect(() => {
@@ -50,9 +51,10 @@ export function ProductModal() {
         category: (record.category as string) ?? null,
         order: record.order as number,
         isActive: record.isActive as boolean,
+        featured: record.featured as boolean,
       });
     } else if (isCreate) {
-      reset({ title: "", slug: "", description: "", image: "", icon: "", category: null, order: 0, isActive: true });
+      reset({ title: "", slug: "", description: "", image: "", icon: "", category: null, order: 0, isActive: true, featured: false });
     }
   }, [isEdit, isCreate, record, reset]);
 
@@ -120,6 +122,14 @@ export function ProductModal() {
               onChange={(name) => setValue("icon", name, { shouldValidate: true })}
               error={errors.icon?.message}
             />
+
+            <div className="space-y-1">
+              <Label className="text-xs">Featured on homepage</Label>
+              <div className="flex items-center gap-2 h-8">
+                <Switch id="featured" checked={featured} onCheckedChange={(v) => setValue("featured", v, { shouldDirty: true })} />
+                <span className="text-sm text-muted-foreground">{featured ? "Featured" : "Not featured"}</span>
+              </div>
+            </div>
 
             <div className="space-y-1">
               <Label className="text-xs">Status</Label>

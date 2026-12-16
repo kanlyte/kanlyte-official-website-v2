@@ -9,6 +9,7 @@ export const CreateProductSchema = z.object({
   category: z.string().optional().nullable().transform(v => v || null),
   order: z.number().int().nonnegative(),
   isActive: z.boolean().default(true),
+  featured: z.boolean().default(false),
 });
 
 export const UpdateProductSchema = CreateProductSchema.partial();

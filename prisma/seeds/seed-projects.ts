@@ -4,6 +4,14 @@ import { prisma } from "../../lib/prisma";
 
 const projects = [
   {
+    title: "Grants Management System",
+    description: "Grants management system executed by Kanlyte Uganda.",
+    image: "/placeholder.svg",
+    tags: [],
+    order: 0,
+    isActive: true,
+  },
+  {
     title: "Shop Dashboard Pro: Google Sheets",
     description: "You will get a complete, ready-to-deploy inventory management solution with secure data handling via Google Sheets",
     image: "/uploads/98af31a4-acac-43ee-9ccc-4aa1c273de1a.webp",

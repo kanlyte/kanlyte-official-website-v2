@@ -34,6 +34,5 @@ export function coreValues(lines?: string | null): string[] {
 
 export const featuredProducts = [
   { slug: "school-sync", title: "School Sync" },
-  { slug: "lyte", title: "Lyte" },
   { slug: "odoo", title: "Odoo" },
 ];

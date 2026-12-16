@@ -24,6 +24,7 @@ const COLUMNS: ResourceColumn[] = [
   { key: "category", label: "Category", render: (v) => <span className="text-xs capitalize text-muted-foreground">{v ?? "—"}</span> },
   { key: "slug", label: "Slug", render: (v) => <span className="text-xs text-muted-foreground">/products/{v}</span> },
   { key: "description", label: "Description", render: (v) => <span className="line-clamp-1 max-w-xs text-sm text-muted-foreground">{v}</span> },
+  { key: "featured", label: "Featured", render: (v) => <ActiveBadge value={v} /> },
   { key: "isActive", label: "Status", render: (v) => <ActiveBadge value={v} /> },
 ];
 

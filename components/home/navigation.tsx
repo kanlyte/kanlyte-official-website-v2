@@ -16,6 +16,7 @@ export function Navbar({ services }: { services: ServiceGroup[] }) {
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
   const [isMobileResourcesOpen, setIsMobileResourcesOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const serviceMenuColumns = Math.max(1, Math.ceil(services.length / 2));
   const servicesRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
@@ -128,7 +129,14 @@ export function Navbar({ services }: { services: ServiceGroup[] }) {
                 <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isServicesOpen ? "rotate-180" : ""}`} />
               </button>
               {isServicesOpen && (
-                <div id="service-menu" className="absolute left-1/2 top-full grid max-h-[75vh] overflow-y-auto w-[680px] -translate-x-1/2 grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 animate-in fade-in slide-in-from-top-2">
+                <div
+                  id="service-menu"
+                  className="absolute left-1/2 top-full grid -translate-x-1/2 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 animate-in fade-in slide-in-from-top-2"
+                  style={{
+                    gridTemplateColumns: "repeat(" + serviceMenuColumns + ", minmax(0, 1fr))",
+                    width: "min(max(680px, " + serviceMenuColumns * 320 + "px), calc(100vw - 2rem))",
+                  }}
+                >
                   {services.map((s) => (
                     <div key={s.title} className="rounded-lg border border-slate-100 p-3">
                       <Link href={s.href} className="mb-2 block text-sm font-bold text-slate-900 hover:text-[#6EBE45]" onClick={() => setIsServicesOpen(false)}>

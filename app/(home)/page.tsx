@@ -43,7 +43,7 @@ export default async function Home() {
     serviceService.getActive(),
     pageContentService.getBySlug("about-home"),
     pageContentService.getBySlug("showcase-home"),
-    productService.getActive(),
+    productService.getFeatured(),
     projectService.getActive(),
     newsPostService.getActive(),
     partnerService.getActive(),

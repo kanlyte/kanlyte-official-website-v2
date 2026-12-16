@@ -5,6 +5,7 @@ import { pageContentService } from "@/content-manager/services/page-content.serv
 import Link from "next/link";
 import { socialLinkService } from "@/content-manager/services/social-link.service";
 import { DynamicIcon } from "@/components/admin/shared/icon-picker";
+import { productService } from "@/content-manager/services/product.service";
 
 type SocialLink = { id: string; platform: string; icon: string; url: string; color: string };
 
@@ -20,17 +21,21 @@ const footerLinks = {
 };
 
 export async function Footer() {
-  const [dbSocial, contact, services, profile] = await Promise.all([
+  const [dbSocial, contact, services, profile, products] = await Promise.all([
     socialLinkService.getActive().catch(() => []),
     contactInfoService.get().catch(() => null),
     serviceService.getActive().catch(() => []),
     pageContentService.getBySlug("about-home").catch(() => null),
+    productService.getFeatured().catch(() => []),
   ]);
   const info = contact ?? companyContact;
   const serviceLinks = services.filter(item => item.kind === "main").map(item => ({
     label: item.title, href: `/services/${item.slug}`,
   }));
   const socialLinks: SocialLink[] = dbSocial?.length ? dbSocial : [];
+  const productLinks = products.filter(product => product.featured).map(product => ({
+    label: product.title, href: "/products/" + product.slug,
+  }));
   return (
     <footer className="bg-[#050816] border-t border-blue-900/20 py-16 px-4">
       <div className="max-w-7xl mx-auto">
@@ -103,7 +108,7 @@ export async function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-4">Featured Products</h3>
             <ul className="space-y-3">
-              {footerLinks.products.map((link) => (
+              {(productLinks.length ? productLinks : footerLinks.products).map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}

@@ -1,21 +1,17 @@
-import { featuredProducts } from "@/lib/company";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { DynamicIcon } from "@/components/admin/shared/icon-picker";
 
-type Product = { id: string; title: string; slug: string; description: string; image?: string | null; icon: string };
+type Product = { id: string; title: string; slug: string; description: string; image?: string | null; icon: string; featured?: boolean };
 
 const FALLBACK_PRODUCTS: Product[] = [
-  { id: "1", title: "Odoo", slug: "odoo", description: "All-in-one business management platform for accounting, inventory, CRM and more.", image: "/images/odoo.png", icon: "Cpu" },
-  { id: "2", title: "School Sync", slug: "school-sync", description: "Complete school management system for students, fees, academics and parents.", image: "/images/image3.jpg", icon: "School" },
-  { id: "3", title: "Lyte", slug: "lyte", description: "Find and book verified hostels and rental houses across Uganda.", image: "/images/lyteapp1.jpeg", icon: "Building2" },
+  { id: "1", title: "School Sync", slug: "school-sync", description: "Complete school management system for students, fees, academics and parents.", image: "/images/image3.jpg", icon: "School", featured: true },
+  { id: "2", title: "Odoo", slug: "odoo", description: "All-in-one business management platform for accounting, inventory, CRM and more.", image: "/images/odoo.png", icon: "Cpu", featured: true },
 ];
 
 export function ProductsSection({ products: dbProducts }: { products?: Product[] }) {
-  const products = featuredProducts.flatMap(({ slug }) =>
-    (dbProducts ?? FALLBACK_PRODUCTS).filter(product => product.slug === slug)
-  );
+  const products = (dbProducts ?? FALLBACK_PRODUCTS).filter(product => product.featured);
   if (!products.length) return null;
 
   return (
@@ -28,7 +24,7 @@ export function ProductsSection({ products: dbProducts }: { products?: Product[]
             Featured <span className="text-[#6EBE45]">Products</span>
           </h2>
           <p className="text-gray-500 mt-3 max-w-xl mx-auto text-sm">
-            Explore tools for managing schools, rental properties and business operations.
+            Explore products built to support your organisation.
           </p>
         </div>
 

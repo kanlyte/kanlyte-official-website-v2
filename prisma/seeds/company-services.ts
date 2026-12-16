@@ -45,19 +45,13 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     slug: "corporate-enterprise", title: "Corporate and Enterprise", icon: "Briefcase",
-    description: "Equip your team with practical ICT skills, workplace tools and technology policies.",
+    description: "Equip your team with practical ICT skills, workplace tools, security and technology policies.",
     offerings: [
       ["ict-training", "ICT Training", "GraduationCap", "Build practical ICT skills through hands-on training for individuals and teams."],
       ["it-consultancy", "Consultancy", "Users", "Get advice on technology selection, implementation and planning."],
       ["microsoft-365", "Microsoft 365 Setup", "Mail", "Configure Microsoft 365 accounts, email and collaboration tools for your team."],
       ["company-registration", "Company Registration", "Building2", "Get help preparing documentation for company registration."],
       ["ict-governance", "ICT Policies & Governance", "ClipboardList", "Define responsibilities and policies for managing technology and information."],
-    ],
-  },
-  {
-    slug: "uncategorized", title: "Uncategorized", icon: "ShieldCheck",
-    description: "Protect business data, review security and assess your IT systems.",
-    offerings: [
       ["backup-recovery", "Data Backup and Recovery Solutions", "Database", "Plan backups and recovery so your team can restore important files and systems."],
       ["security-assessment", "Vulnerability Assessment and Penetration Testing", "ShieldCheck", "Assess security risks and prioritise improvements for your organisation."],
       ["it-audit", "IT Audit and Reporting", "ClipboardCheck", "Review IT controls and document findings and recommendations."],
