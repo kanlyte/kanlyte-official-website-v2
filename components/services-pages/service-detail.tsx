@@ -7,7 +7,6 @@ import { EntityPricingSection } from "@/components/pricing/entity-pricing-sectio
 import { serviceService } from "@/content-manager/services/service.service";
 import { ServiceContent } from "@/components/home/service-content";
 import { AppDevelopmentContent } from "@/components/services/AppDevelopment";
-import { EmailHostingContent } from "@/components/services/EmailHosting";
 import { ServiceSidebar } from "@/components/home/service-sidebar";
 
 const images: Record<string, string> = {
@@ -16,6 +15,8 @@ const images: Record<string, string> = {
   "software-development": "image1.jpg",
   "website-development": "image3.jpg",
   "app-development": "appdev-bg.avif",
+  "domain-names": "email-bg.jpg",
+  "ssl-certificates": "image2.jpg",
   "odoo-erp-customizations": "odoo-team.jpg",
   "research-innovation": "coding-instructor.jpg",
   "ict-training": "coding-instructor.jpg",
@@ -25,7 +26,6 @@ const images: Record<string, string> = {
 
 const articles: Record<string, React.ComponentType> = {
   "website-development": ServiceContent,
-  "email-hosting": EmailHostingContent,
   "app-development": AppDevelopmentContent,
 };
 
