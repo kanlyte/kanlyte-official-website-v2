@@ -3,11 +3,11 @@
 # and packages it into a tarball you can upload and extract in your cPanel app directory.
 #
 # Usage:
-#   bash scripts/build-cpanel.sh
+#   npm run deploy:cpanel
 #
 # Output:
 #   dist/standalone/        - the folder to deploy (contains server.js)
-#   dist/oyster-standalone.tar.gz - tarball of the same, for easy upload
+#   dist/kanlyte-standalone.tar.gz - tarball of the same, for easy upload
 
 set -euo pipefail
 
@@ -34,9 +34,9 @@ fi
 
 echo "==> Assembling standalone bundle"
 cp -r .next/standalone dist/standalone
-mkdir -p dist/standalone/.next
-cp -r .next/static dist/standalone/.next/static
-cp -r public dist/standalone/public
+mkdir -p dist/standalone/.next/static dist/standalone/public
+cp -r .next/static/. dist/standalone/.next/static
+cp -r public/. dist/standalone/public
 
 # Next.js copies .env* files into the standalone output automatically. Strip them
 # so real secrets never end up inside the uploaded tarball -- set env vars via the
@@ -49,14 +49,14 @@ find dist/standalone -name "query_engine-*" -o -name "*.so.node" 2>/dev/null | w
 done
 
 echo "==> Creating tarball"
-tar -czf "dist/oyster-standalone.tar.gz" -C dist/standalone .
+tar -czf "dist/kanlyte-standalone.tar.gz" -C dist/standalone .
 
 echo ""
 echo "Build complete."
 echo ""
 echo "Next steps on cPanel:"
-echo "  1. Upload dist/oyster-standalone.tar.gz to your app's directory and extract it there:"
-echo "       tar -xzf oyster-standalone.tar.gz"
+echo "  1. Upload dist/kanlyte-standalone.tar.gz to your app's directory and extract it there:"
+echo "       tar -xzf kanlyte-standalone.tar.gz"
 echo "  2. In cPanel 'Setup Node.js App', set:"
 echo "       Application root:    <the folder you extracted into>"
 echo "       Application startup file: server.js"

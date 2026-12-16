@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "deploy:cpanel": "bash scripts/build-cpanel.sh",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
